@@ -12,7 +12,7 @@ export default defineConfig({
         name: 'Tapa Buraco Taquaritinga',
         short_name: 'Tapa Buraco',
         description:
-          'Registre e acompanhe buracos nas vias de Taquaritinga-SP. Foto, localização e protocolo.',
+          'App operacional de tapa-buraco: captura com GPS, álbum por rua, QR e relatório A4 para a Secretaria.',
         theme_color: '#0B1F33',
         background_color: '#0B1F33',
         display: 'standalone',

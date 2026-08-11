@@ -1,10 +1,6 @@
-export type OccurrenceStatus =
-  | 'aberta'
-  | 'em_analise'
-  | 'em_execucao'
-  | 'concluida'
+export type MediaKind = 'foto' | 'video'
 
-export type OccurrenceSeverity = 'baixa' | 'media' | 'alta'
+export type OperationStatus = 'em_campo' | 'em_revisao' | 'enviada'
 
 export interface GeoPoint {
   lat: number
@@ -12,27 +8,46 @@ export interface GeoPoint {
   accuracy?: number
 }
 
-export interface Occurrence {
+export interface MediaItem {
   id: string
-  protocol: string
-  description: string
-  address: string
-  neighborhood: string
-  severity: OccurrenceSeverity
-  status: OccurrenceStatus
-  photoDataUrl?: string
+  kind: MediaKind
+  dataUrl: string
+  thumbnailUrl: string
+  capturedAt: string
   location: GeoPoint
-  reporterName?: string
-  reporterContact?: string
-  createdAt: string
-  updatedAt: string
-  notes?: string
+  streetKey: string
+  streetLabel: string
+  neighborhood: string
 }
 
-export interface StatusCounts {
-  aberta: number
-  em_analise: number
-  em_execucao: number
-  concluida: number
-  total: number
+export interface StreetGroup {
+  key: string
+  label: string
+  neighborhood: string
+  location: GeoPoint
+  mediaIds: string[]
+  qrPayload: string
+  estimatedAreaM2: number
+}
+
+export interface Operation {
+  id: string
+  number: string
+  title: string
+  status: OperationStatus
+  createdAt: string
+  updatedAt: string
+  truckMassKg: number | null
+  media: MediaItem[]
+  streets: StreetGroup[]
+  notes?: string
+  sentAt?: string
+}
+
+export interface DailySummary {
+  operationsToday: number
+  mediaToday: number
+  areaKm2: number
+  massKg: number
+  streetsCovered: number
 }

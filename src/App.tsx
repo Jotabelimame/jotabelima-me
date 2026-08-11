@@ -1,21 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { Home } from './pages/Home'
-import { Report } from './pages/Report'
-import { MapPage } from './pages/MapPage'
-import { Track } from './pages/Track'
-import { Detail } from './pages/Detail'
+import { Dashboard } from './pages/Dashboard'
+import { Capture } from './pages/Capture'
+import { Album } from './pages/Album'
+import { ReportFinal } from './pages/ReportFinal'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="registrar" element={<Report />} />
-          <Route path="mapa" element={<MapPage />} />
-          <Route path="acompanhar" element={<Track />} />
-          <Route path="ocorrencia/:id" element={<Detail />} />
+          <Route index element={<Dashboard />} />
+          <Route path="captura" element={<Capture />} />
+          <Route path="album" element={<Album />} />
+          <Route path="relatorio" element={<ReportFinal />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

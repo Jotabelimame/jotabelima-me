@@ -1,45 +1,46 @@
 import { NavLink } from 'react-router-dom'
 
-function IconHome() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" />
-    </svg>
-  )
-}
-
-function IconPlus() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-      <circle cx="12" cy="12" r="9" />
-    </svg>
-  )
-}
-
-function IconMap() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" />
-      <path d="M9 4v14M15 6v14" />
-    </svg>
-  )
-}
-
-function IconSearch() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4 4" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 const links = [
-  { to: '/', label: 'Início', icon: <IconHome />, end: true },
-  { to: '/registrar', label: 'Registrar', icon: <IconPlus /> },
-  { to: '/mapa', label: 'Mapa', icon: <IconMap /> },
-  { to: '/acompanhar', label: 'Protocolo', icon: <IconSearch /> },
+  {
+    to: '/',
+    label: 'Início',
+    end: true,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" />
+      </svg>
+    ),
+  },
+  {
+    to: '/captura',
+    label: 'Captura',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 8h3l2-2h6l2 2h3v11H4V8Z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+    ),
+  },
+  {
+    to: '/album',
+    label: 'Álbum',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 15 5-4 4 3 3-2 6 5" />
+      </svg>
+    ),
+  },
+  {
+    to: '/relatorio',
+    label: 'Relatório',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M7 3h8l4 4v14H7V3Z" />
+        <path d="M15 3v4h4M9 12h6M9 16h6" />
+      </svg>
+    ),
+  },
 ]
 
 export function BottomNav() {

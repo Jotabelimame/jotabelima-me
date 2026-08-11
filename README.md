@@ -1,32 +1,21 @@
-# Tapa Buraco Taquaritinga
+# Tapa Buraco Taquaritinga — PWA Operacional
 
-PWA para cidadãos de **Taquaritinga-SP** registrarem e acompanharem buracos nas vias públicas.
+Aplicativo de campo (PWA) para a equipe de tapa-buraco de **Taquaritinga/SP**.  
+Conceito visual pronto para apresentar ao **Secretário Tadeu Barelli** e base da interface real.
 
-## O que o app faz
+## Telas
 
-- Registrar ocorrência com foto, GPS, endereço e severidade
-- Gerar protocolo `TAQ-AAAA-######`
-- Consultar andamento por protocolo
-- Ver mapa público das ocorrências ativas
-- Instalar como app (PWA) com suporte offline básico
-- Persistir dados no dispositivo (IndexedDB)
+1. **Início (Dashboard)** — botão *Iniciar Nova Operação*, operações recentes (ex.: `047/2026`) e resumo do dia (km², kg, ruas)
+2. **Captura Inteligente** — câmera, GPS, geocodificação reversa, alternância FOTO/VÍDEO
+3. **Álbum da Operação** — mídias por rua, *Adicionar mais fotos* com `verificar_local_existente`, QR por rua, massa do caminhão
+4. **Relatório Final** — prévia A4, PDF, *Enviar para Secretaria*, *Compartilhar via WhatsApp*
 
-## Stack
-
-- React + TypeScript + Vite
-- React Router
-- Leaflet / OpenStreetMap
-- `vite-plugin-pwa` (service worker + manifest)
-- IndexedDB via `idb`
-
-## Desenvolvimento
+## Como rodar
 
 ```bash
 npm install
 npm run dev
 ```
-
-## Build
 
 ```bash
 npm run build
@@ -35,4 +24,6 @@ npm run preview
 
 ## Observações
 
-Este repositório entrega um **protótipo municipal instalável**. Os dados ficam no navegador do usuário. Em produção, o próximo passo é conectar a uma API/backend da prefeitura e um painel operacional para a equipe de serviços urbanos.
+- Dados ficam no dispositivo (IndexedDB) neste protótipo.
+- A lógica `verificar_local_existente` está espelhada em TypeScript (`src/lib/locationMatch.ts`) para conectar depois ao backend Python.
+- Upload real à Secretaria e integração WhatsApp Business podem ser ligados na próxima etapa.
