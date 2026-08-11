@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B1F33"/>
+  <path d="M10 42c8-8 14 2 22-4s12-14 22-8" stroke="#E39B12" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="22" cy="28" r="5" fill="#1F7A6B"/>
+  <circle cx="40" cy="22" r="4" fill="#E39B12"/>
+  <text x="32" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#F3F6F4">TB</text>
+</svg>
