@@ -34,8 +34,19 @@ export function Album() {
   async function onSaveMass(e: FormEvent) {
     e.preventDefault()
     if (!operation) return
-    const value = Number(String(mass).replace(',', '.'))
-    if (!Number.isFinite(value) || value <= 0) {
+    const raw = mass.trim().replace(/\s/g, '')
+    let value = NaN
+    if (raw.includes(',') && raw.includes('.')) {
+      value = Number(raw.replace(/\./g, '').replace(',', '.'))
+    } else if (raw.includes(',')) {
+      value = Number(raw.replace(',', '.'))
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(raw)) {
+      // formato BR de milhar: 8.960
+      value = Number(raw.replace(/\./g, ''))
+    } else {
+      value = Number(raw)
+    }
+    if (!raw || !Number.isFinite(value) || value <= 0) {
       setMessage('Informe a massa do caminhão em kg (ex.: 8960).')
       return
     }
