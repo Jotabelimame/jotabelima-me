@@ -22,6 +22,23 @@ npm run build
 npm run preview
 ```
 
+## Firebase Hosting
+
+Projeto: `tapa-buraco-taquaritinga`  
+Pasta publicada: `dist` (SPA com rewrite para `index.html`)
+
+```bash
+# login (uma vez)
+npx firebase login
+
+# build + deploy
+npm run deploy
+```
+
+URLs esperadas após o deploy:
+- https://tapa-buraco-taquaritinga.web.app
+- https://tapa-buraco-taquaritinga.firebaseapp.com
+
 ## Observações
 
 - Dados ficam no dispositivo (IndexedDB) neste protótipo.
